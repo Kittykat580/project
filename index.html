@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecommerce </title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+        }
+
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        
+        /* Utility class for a smooth fade-in animation on products */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="text-3xl font-bold text-gray-900">
+                <span class="text-orange-500 font-extrabold text-4xl">a</span>malzon
+            </a>
+
+            <!-- Search Bar -->
+            <div class="flex-grow max-w-2xl mx-4">
+                <div class="relative rounded-full overflow-hidden shadow-sm">
+                    <input id="searchInput" type="text" placeholder="Search for products..." class="w-full px-6 py-3 pl-12 rounded-full border-2 border-gray-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500 transition-all duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path><path d="M21 21l-6 -6"></path></svg>
+                </div>
+            </div>
+
+            <!-- Cart Icon & Counter -->
+            <div class="flex items-center space-x-4">
+                <button id="cartButton" class="relative p-2 rounded-full bg-slate-200 hover:bg-slate-300 transition-colors duration-200 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-700 group-hover:text-gray-900 transition-colors" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path><path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path><path d="M17 17h-11v-14h-2"></path><path d="M6 5l14 1l-1 7h-13"></path></svg>
+                    <span id="cartCount" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white bg-orange-500 rounded-full transform translate-x-1/2 -translate-y-1/2">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4 py-8">
+        <h1 class="text-4xl font-bold text-gray-800 mb-6 text-center sm:text-left">Products</h1>
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Product cards will be dynamically inserted here -->
+        </div>
+    </main>
+
+    <!-- Cart Sidebar/Modal -->
+    <div id="cartModal" class="fixed inset-0 z-[100] hidden">
+        <!-- Overlay -->
+        <div id="cartOverlay" class="absolute inset-0 bg-gray-900 bg-opacity-50"></div>
+        <!-- Cart Panel -->
+        <div id="cartPanel" class="fixed right-0 top-0 h-full w-full sm:w-96 bg-white shadow-xl flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out p-6 overflow-y-auto">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-800">Your Cart</h2>
+                <button id="closeCartButton" class="p-2 rounded-full hover:bg-gray-200 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <div id="cartItemsList" class="flex-grow space-y-4">
+                <!-- Cart items will be dynamically inserted here -->
+            </div>
+
+            <div class="mt-auto pt-6 border-t border-gray-200">
+                <div class="flex justify-between items-center text-xl font-bold mb-4">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button class="w-full bg-orange-500 text-white font-bold py-3 rounded-xl hover:bg-orange-600 transition-colors duration-200 shadow-lg">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mock product data
+        const products = [
+            {
+                id: 1,
+                name: "Wireless Bluetooth Headphones",
+                price: 79.99,
+                image: "image/headphone.jpg",
+                description: "High-fidelity audio with active noise cancellation."
+            },
+            {
+                id: 2,
+                name: "Smartwatch with Health Tracker",
+                price: 129.99,
+                image: "image/watch.jpg",
+                description: "Monitor your steps, heart rate, and sleep patterns."
+            },
+            {
+                id: 3,
+                name: "Professional Camera Tripod",
+                price: 49.99,
+                image: "image/tripod.jpg",
+                description: "Lightweight and durable, perfect for any photographer."
+            },
+            {
+                id: 4,
+                name: "Ergonomic Office Chair",
+                price: 199.99,
+                image: "image/chair.jpg",
+                description: "Support your back and improve your posture with this chair."
+            },
+            {
+                id: 5,
+                name: "4K LED Smart TV",
+                price: 499.99,
+                image: "image/led tv.jpg",
+                description: "Experience crystal clear picture quality and smart features."
+            },
+            {
+                id: 6,
+                name: "Electric Coffee Grinder",
+                price: 34.50,
+                image: "image/coffee.jpg",
+                description: "Grind your beans to perfection for the best brew."
+            },
+            {
+                id: 7,
+                name: "Portable Power Bank",
+                price: 25.00,
+                image: "image/power.jpg",
+                description: "Keep your devices charged on the go with this power bank."
+            },
+            {
+                id: 8,
+                name: "Robot Vacuum Cleaner",
+                price: 250.00,
+                image: "image/vacuum.jpg",
+                description: "Smarter cleaning for a cleaner home, effortlessly."
+            }
+        ];
+
+        // Global state for the shopping cart
+        let cartItems = [];
+
+        // DOM Elements
+        const productsGrid = document.getElementById('productsGrid');
+        const cartCount = document.getElementById('cartCount');
+        const cartButton = document.getElementById('cartButton');
+        const cartModal = document.getElementById('cartModal');
+        const cartPanel = document.getElementById('cartPanel');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const closeCartButton = document.getElementById('closeCartButton');
+        const cartItemsList = document.getElementById('cartItemsList');
+        const cartTotal = document.getElementById('cartTotal');
+        const searchInput = document.getElementById('searchInput');
+
+        // Function to render product cards
+        function renderProducts(productArray) {
+            productsGrid.innerHTML = ''; // Clear existing products
+            if (productArray.length === 0) {
+                productsGrid.innerHTML = '<p class="col-span-full text-center text-gray-500 text-lg">No products found. Try a different search.</p>';
+            }
+            productArray.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'bg-white rounded-2xl shadow-md overflow-hidden transform transition-all duration-300 hover:scale-[1.02] fade-in';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-1 truncate">${product.name}</h3>
+                        <p class="text-sm text-gray-500 mb-4">${product.description}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-gray-800">$${product.price.toFixed(2)}</span>
+                            <button class="add-to-cart-btn bg-orange-500 text-white px-4 py-2 rounded-full font-semibold text-sm hover:bg-orange-600 transition-colors duration-200" data-product-id="${product.id}">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // Function to update the cart UI
+        function updateCartUI() {
+            cartCount.textContent = cartItems.reduce((total, item) => total + item.quantity, 0);
+            cartItemsList.innerHTML = ''; // Clear cart list
+            let totalCost = 0;
+
+            if (cartItems.length === 0) {
+                cartItemsList.innerHTML = '<p class="text-center text-gray-500 italic">Your cart is empty.</p>';
+            }
+
+            cartItems.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'flex items-center space-x-4 bg-gray-100 p-4 rounded-xl shadow-sm';
+                itemElement.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-xl">
+                    <div class="flex-grow">
+                        <h4 class="font-semibold text-gray-800 truncate">${item.name}</h4>
+                        <p class="text-sm text-gray-500">Qty: ${item.quantity}</p>
+                        <p class="text-md font-bold text-gray-700">$${(item.price * item.quantity).toFixed(2)}</p>
+                    </div>
+                    <button class="remove-from-cart-btn p-2 rounded-full hover:bg-gray-200 transition-colors" data-product-id="${item.id}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M4 7l16 0"></path><path d="M10 11l0 6"></path><path d="M14 11l0 6"></path><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"></path><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"></path></svg>
+                    </button>
+                `;
+                cartItemsList.appendChild(itemElement);
+                totalCost += item.price * item.quantity;
+            });
+            cartTotal.textContent = `$${totalCost.toFixed(2)}`;
+        }
+
+        // Event listener for adding/removing items from the cart
+        document.addEventListener('click', (event) => {
+            // Add to cart
+            if (event.target.classList.contains('add-to-cart-btn')) {
+                const productId = parseInt(event.target.dataset.productId);
+                const productToAdd = products.find(p => p.id === productId);
+
+                const existingItem = cartItems.find(item => item.id === productId);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cartItems.push({ ...productToAdd, quantity: 1 });
+                }
+                updateCartUI();
+            }
+
+            // Remove from cart
+            if (event.target.closest('.remove-from-cart-btn')) {
+                const productId = parseInt(event.target.closest('.remove-from-cart-btn').dataset.productId);
+                const existingItemIndex = cartItems.findIndex(item => item.id === productId);
+                if (existingItemIndex > -1) {
+                    if (cartItems[existingItemIndex].quantity > 1) {
+                        cartItems[existingItemIndex].quantity -= 1;
+                    } else {
+                        cartItems.splice(existingItemIndex, 1);
+                    }
+                    updateCartUI();
+                }
+            }
+        });
+
+        // Toggle cart modal visibility
+        cartButton.addEventListener('click', () => {
+            cartModal.classList.remove('hidden');
+            setTimeout(() => {
+                cartPanel.classList.remove('translate-x-full');
+            }, 10);
+        });
+
+        closeCartButton.addEventListener('click', () => {
+            cartPanel.classList.add('translate-x-full');
+            setTimeout(() => {
+                cartModal.classList.add('hidden');
+            }, 300);
+        });
+
+        cartOverlay.addEventListener('click', () => {
+            cartPanel.classList.add('translate-x-full');
+            setTimeout(() => {
+                cartModal.classList.add('hidden');
+            }, 300);
+        });
+
+        // Search functionality
+        searchInput.addEventListener('input', (event) => {
+            const query = event.target.value.toLowerCase().trim();
+            const filteredProducts = products.filter(product =>
+                product.name.toLowerCase().includes(query) ||
+                product.description.toLowerCase().includes(query)
+            );
+            renderProducts(filteredProducts);
+        });
+
+        // Initial render on page load
+        window.onload = () => {
+            renderProducts(products);
+            updateCartUI();
+        };
+    </script>
+
+</body>
+</html>
